@@ -17,6 +17,8 @@ deliveries is detected and explained.
 
 ![Mapping review](docs/images/02-mapping-review.png)
 
+**Video walkthrough (5 min, narrated):** [docs/media/walkthrough.mp4](docs/media/walkthrough.mp4)
+
 ## What it does
 
 - **Onboarding portal** (React): upload a file or pull from the API, then step through profile, mapping

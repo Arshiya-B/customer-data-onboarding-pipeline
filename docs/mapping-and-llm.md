@@ -9,8 +9,20 @@ and cannot approve anything. [ADR 0001](adr/0001-llm-proposes-only.md) gives the
 | Mode | What runs | When to use it |
 |---|---|---|
 | `heuristic` | Rule-based proposer only | Offline, CI, customer environments with no LLM egress |
-| `llm` | Claude only | Rarely: comparing models |
+| `llm` | The model only | Rarely: comparing models |
 | `hybrid` (default) | Both, merged | Normal use. The heuristic is a second opinion and the fallback. |
+
+## Model providers (`LLM_PROVIDER`)
+
+| Provider | Settings | Notes |
+|---|---|---|
+| `anthropic` (default) | `LLM_MODEL=claude-opus-5-5`, `LLM_EFFORT` | Claude through the official SDK (below) |
+| `ollama` | `OLLAMA_MODEL`, `OLLAMA_BASE_URL`, `OLLAMA_NUM_CTX` | A local model served by [Ollama](https://ollama.com). It is free and offline, and no data leaves the machine. Uses Ollama's JSON-schema constrained output with the same prompt and masked profile. |
+
+Both providers go through the same validation, merge and review, so a weaker model can make the
+reviewer's job longer but cannot get bad data loaded. The `ollama` provider is meant for trying hybrid
+mode without API spend, and for customers who allow no egress and can host a model. On a laptop CPU a 3B
+model takes several minutes per source (see [evaluation.md](evaluation.md#local-model-ollama)).
 
 Any failure in `llm` or `hybrid` mode falls back to the heuristic: missing credentials, an API or
 network error, a refusal, or no parsed output. The proposal's metadata records `fallback_reason`, the

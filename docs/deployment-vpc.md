@@ -41,7 +41,7 @@ portal behind nginx) and is useful for checking a release locally.
 
 What goes to the model is a masked column profile: header names, types, null rates, value shapes and
 categorical values. No records are sent (see [mapping-and-llm.md](mapping-and-llm.md)). Even so, many
-customers want no data leaving their boundary at all. There are three options:
+customers want no data leaving their boundary at all. There are four options:
 
 1. **Claude inside the customer's cloud account.** Use Claude on Amazon Bedrock or Google Cloud
    Vertex AI through a private endpoint, so traffic and billing stay in the customer's account. The code
@@ -52,7 +52,10 @@ customers want no data leaving their boundary at all. There are three options:
    `LLM_REFUSAL_FALLBACK=false` where server-side fallbacks are not.
 2. **Claude API with an egress allowlist** to `api.anthropic.com` only, where the customer's policy
    allows it.
-3. **No model**: `MAPPER_MODE=heuristic`. Every feature works. Reviewers make more decisions on
+3. **A self-hosted open-weights model**: `LLM_PROVIDER=ollama` pointed at an Ollama server inside the
+   VPC (`OLLAMA_BASE_URL`). Nothing leaves the network. Expect lower mapping quality than Claude from small
+   models, and size the hardware: a GPU host for anything beyond a few sources a day.
+4. **No model**: `MAPPER_MODE=heuristic`. Every feature works. Reviewers make more decisions on
    unfamiliar or non-English headers (19 versus 3 in the evaluation).
 
 ## Rollout plan
